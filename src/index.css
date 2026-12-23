@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --bg: #f6f5f1;
+  --ambient-glow: radial-gradient(ellipse at 50% -10%, rgba(65, 110, 195, 0.08), transparent 62%);
+  --surface: #ffffff;
+  --surface-sheet: rgba(246, 245, 241, 0.95);
+  --surface-sheet-group: #ffffff;
+  --surface-elevated: #eceae3;
+  --surface-squircle: rgba(23, 24, 28, 0.055);
+  --surface-row-highlight: rgba(59, 104, 184, 0.05);
+  --hairline: rgba(0, 0, 0, 0.07);
+  --back-btn-border: rgba(0, 0, 0, 0.09);
+  --back-btn-active: #ebeae4;
+  --specular-top: rgba(255, 255, 255, 0.95);
+  --specular-ring: rgba(0, 0, 0, 0.06);
+  --accent: #3b68b8;
+  --accent-soft: rgba(59, 104, 184, 0.12);
+  --dock-bg: rgba(255, 255, 255, 0.86);
+  --dock-ring: rgba(0, 0, 0, 0.08);
+  --dock-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 32px rgba(0, 0, 0, 0.12);
+  --dock-pill-active: rgba(59, 104, 184, 0.11);
+  --glass-btn-bg: rgba(255, 255, 255, 0.85);
+  --glass-btn-ring: rgba(0, 0, 0, 0.08);
+  --glass-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 14px rgba(0, 0, 0, 0.07);
+  --filter-active-bg: #2f5fb3;
+  --filter-active-text: #ffffff;
+  --text: #17181c;
+  --text-secondary: #666a75;
+  --text-tertiary: #8e929c;
+  --press-bg: rgba(0, 0, 0, 0.045);
+  --backdrop: rgba(15, 17, 22, 0.36);
+  --search-header-bg: rgba(246, 245, 241, 0.86);
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #0b0d11;
+  --ambient-glow: radial-gradient(ellipse at 50% -10%, rgba(100, 145, 225, 0.12), transparent 62%);
+  --surface: #14171f;
+  --surface-sheet: rgba(18, 21, 29, 0.94);
+  --surface-sheet-group: #1a1e29;
+  --surface-elevated: #202531;
+  --surface-squircle: rgba(255, 255, 255, 0.06);
+  --surface-row-highlight: rgba(123, 167, 247, 0.065);
+  --hairline: rgba(255, 255, 255, 0.06);
+  --back-btn-border: rgba(255, 255, 255, 0.09);
+  --back-btn-active: #10131a;
+  --specular-top: rgba(255, 255, 255, 0.07);
+  --specular-ring: rgba(255, 255, 255, 0.055);
+  --accent: #7ba7f7;
+  --brand-primary: #82a9ed;
+  --brand-deep: #5b7fd6;
+  --accent-soft: rgba(123, 167, 247, 0.14);
+  --dock-bg: rgba(20, 23, 31, 0.82);
+  --dock-ring: rgba(255, 255, 255, 0.11);
+  --dock-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 12px 32px rgba(0, 0, 0, 0.52);
+  --dock-pill-active: rgba(123, 167, 247, 0.14);
+  --glass-btn-bg: rgba(255, 255, 255, 0.065);
+  --glass-btn-ring: rgba(255, 255, 255, 0.11);
+  --glass-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --filter-active-bg: #7ba7f7;
+  --filter-active-text: #0b0d11;
+  --text: #f0f2f5;
+  --text-secondary: #8a909e;
+  --text-tertiary: #5e6472;
+  --press-bg: rgba(255, 255, 255, 0.055);
+  --backdrop: rgba(4, 6, 10, 0.68);
+  --search-header-bg: rgba(11, 13, 17, 0.84);
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+/* Muted non-neon subject icon tints (12% background + muted stroke) */
+:root {
+  --tint-drawing-bg: rgba(58, 102, 176, 0.12);
+  --tint-drawing-fg: #3a66b0;
+  --tint-materials-bg: rgba(91, 79, 154, 0.12);
+  --tint-materials-fg: #5b4f9a;
+  --tint-som-bg: rgba(53, 120, 110, 0.12);
+  --tint-som-fg: #35786e;
+  --tint-mfg1-bg: rgba(140, 107, 50, 0.12);
+  --tint-mfg1-fg: #8c6b32;
+  --tint-thermal-bg: rgba(163, 78, 60, 0.12);
+  --tint-thermal-fg: #a34e3c;
+}
+
+html.dark {
+  --tint-drawing-bg: rgba(123, 167, 247, 0.12);
+  --tint-drawing-fg: #8fb4f7;
+  --tint-materials-bg: rgba(155, 142, 214, 0.12);
+  --tint-materials-fg: #b2a7e3;
+  --tint-som-bg: rgba(111, 179, 168, 0.12);
+  --tint-som-fg: #84c5ba;
+  --tint-mfg1-bg: rgba(204, 174, 126, 0.12);
+  --tint-mfg1-fg: #d4bc90;
+  --tint-thermal-bg: rgba(217, 134, 115, 0.12);
+  --tint-thermal-fg: #e29987;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+/* Fixed quiet ambient radial glow behind top header */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  background-image: var(--ambient-glow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Tactile specular grouped container (NO backdrop-blur for 60fps scrolling) */
+.ios-group {
+  background-color: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--specular-top), 0 0 0 1px var(--specular-ring);
+}
+
+.ios-tile {
+  background-color: var(--surface);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 var(--specular-top), 0 0 0 1px var(--specular-ring);
+}
+
+/* Inset hairlines (default 16px for text rows, 64px for icon-led rows) */
+.ios-row-sep {
+  position: relative;
+}
+
+.ios-row-sep::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 1px;
+  background-color: var(--hairline);
+  pointer-events: none;
+}
+
+.ios-row-sep-icon {
+  position: relative;
+}
+
+.ios-row-sep-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 64px;
+  right: 0;
+  height: 1px;
+  background-color: var(--hairline);
+  pointer-events: none;
+}
+
+/* Horizontal filter pill row right-edge fade mask */
+.filter-scroll-mask {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent 100%);
+}
+
+/* Frosted glass ONLY on floating dock, circular header button, sheet & search header */
+.ios-dock-surface {
+  background-color: var(--dock-bg);
+  box-shadow: var(--dock-shadow), 0 0 0 1px var(--dock-ring);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.ios-glass-circle {
+  background-color: var(--glass-btn-bg);
+  box-shadow: var(--glass-btn-shadow), 0 0 0 1px var(--glass-btn-ring);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.ios-sheet-glass {
+  background-color: var(--surface-sheet);
+  box-shadow: inset 0 1px 0 var(--specular-top), 0 0 0 1px var(--dock-ring);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.ios-search-header {
+  background-color: var(--search-header-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Separated Threads-style group inside Settings sheet */
+.sheet-group {
+  background-color: var(--surface-sheet-group);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--specular-top), 0 0 0 1px var(--specular-ring);
+}
+
+/* Consistent keyboard-only focus indicator */
+:where(button, a, input, [role="tab"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Soft rounded-square Back button (48x48, 15px radius, hairline border) */
+.back-btn {
+  background-color: var(--surface);
+  border: 1px solid var(--back-btn-border);
+  box-shadow: inset 0 1px 0 var(--specular-top);
+  transition:
+    transform 150ms var(--ease-press),
+    background-color 150ms var(--ease-press),
+    opacity 150ms ease;
+}
+
+.back-btn:active {
+  transform: scale(0.94);
+  background-color: var(--back-btn-active);
+}
+
+/* Tactile press feedback (transform & opacity only, restrained 120–180ms) */
+.tactile {
+  transition:
+    transform 140ms var(--ease-press),
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.tactile:active {
+  transform: scale(0.95);
+}
+
+.tactile-icon {
+  transition:
+    transform 140ms var(--ease-press),
+    background-color 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease;
+}
+
+.tactile-icon:active {
+  transform: scale(0.93);
+  background-color: var(--press-bg);
+}
+
+.tactile-row {
+  transition:
+    transform 150ms var(--ease-press),
+    background-color 150ms ease;
+}
+
+.tactile-row:active {
+  background-color: var(--press-bg);
+  transform: scale(0.988);
+}
+
+/* Bottom dock sliding active pill */
+.dock-indicator {
+  transition: transform 210ms var(--ease-press);
+}
+
+/* Bottom sheet backdrop + panel transitions */
+.sheet-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet-panel {
+  transform: translateY(104%);
+  transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sheet-panel[data-open="true"] {
+  transform: translateY(0);
+}
+
+/* Full-screen search overlay transition */
+.search-overlay {
+  opacity: 0;
+  transform: translateY(12px) scale(0.99);
+  pointer-events: none;
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.search-overlay[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Origin-aware accordion expand (transform & opacity only) */
+@keyframes accordion-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scaleY(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.accordion-content {
+  transform-origin: top center;
+  animation: accordion-in 175ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.accordion-chevron {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+/* View switch crisp fade */
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: view-in 165ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Search input subtle steel-blue focus ring */
+.search-input-field:focus {
+  box-shadow:
+    inset 0 1px 0 var(--specular-top),
+    0 0 0 2px var(--accent-soft),
+    0 0 0 1px var(--accent) !important;
+}
+
+/* Hide scrollbars on horizontal chip strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle share preparing spinner */
+@keyframes share-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.share-spinner {
+  animation: share-spin 700ms linear infinite;
+}
+
+/* Mandatory reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .back-btn,
+  .tactile,
+  .tactile-icon,
+  .tactile-row,
+  .dock-indicator,
+  .sheet-backdrop,
+  .sheet-panel,
+  .search-overlay,
+  .accordion-chevron,
+  .accordion-content,
+  .view-enter,
+  .share-spinner {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .back-btn:active,
+  .tactile:active,
+  .tactile-icon:active,
+  .tactile-row:active {
+    transform: none;
+  }
+}

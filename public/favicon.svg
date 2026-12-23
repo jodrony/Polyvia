@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fv-arch" x1="12" y1="8" x2="52" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9BC3FA"/>
+      <stop offset="52%" stop-color="#82A9ED"/>
+      <stop offset="100%" stop-color="#5B7FD6"/>
+    </linearGradient>
+    <linearGradient id="fv-stem" x1="12" y1="56" x2="29" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8EB8F7"/>
+      <stop offset="100%" stop-color="#4C70C8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#0B0D11"/>
+  <g transform="translate(3.5, 2) scale(0.45)">
+    <path d="M56 54 H72 A10 10 0 0 0 82 47.5 H101 A29.5 29.5 0 0 1 72 78 H56 Z" fill="#2D4C9E"/>
+    <path d="M43 17 H72 A30.5 30.5 0 0 1 102.5 47.5 A30.5 30.5 0 0 1 72 78 H56 V56 H72 A9.5 9.5 0 0 0 72 37 H22 Z" fill="url(#fv-arch)"/>
+    <path d="M45 52 H58 V78 L22 112.5 V75 Z" fill="url(#fv-stem)"/>
+  </g>
+</svg>
