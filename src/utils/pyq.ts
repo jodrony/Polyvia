@@ -66,7 +66,7 @@ export function formatPyqTitle(item: ResourceItem): string {
 export function formatPyqSubtitle(item: ResourceItem): string {
   const size = formatBytes(item.sizeBytes);
   if (item.bundleKind === 'master') {
-    return `Combined Sem 3 PDF · ${size}`;
+    return `Sem 3 PDF · ${size}`;
   }
   if (item.bundleKind === 'subject-all') {
     return `Single PDF · ${size}`;

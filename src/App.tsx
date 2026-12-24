@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SubjectId } from './data/subjects';
 import { BottomDock, type TabId } from './components/BottomDock';
-import { PolyviaWordmark } from './components/BrandMark';
+import { BrandHeading } from './components/BrandMark';
 import { IconSettings } from './components/Icons';
 import { SearchOverlay } from './components/SearchOverlay';
 import { SettingsSheet, type ThemeMode } from './components/SettingsSheet';
@@ -10,12 +10,6 @@ import { PyqsView } from './views/PyqsView';
 import { StudyView, type StudySubView } from './views/StudyView';
 
 const THEME_KEY = 'polyvia:theme';
-
-const TAB_TITLES: Record<TabId, string> = {
-  study: 'Polyvia',
-  pyqs: 'PYQs',
-  gag: 'GAG',
-};
 
 interface NavState {
   tab: TabId;
@@ -284,23 +278,42 @@ export default function App() {
       {/* Subtle fixed ambient top radial glow */}
       <div className="ambient-backdrop" aria-hidden="true" />
 
+      {/* Subtle static drafting motif behind upper-right header area */}
+      <div
+        aria-hidden="true"
+        className="header-drafting-mask pointer-events-none fixed inset-x-0 top-0 z-0 flex justify-center overflow-hidden"
+      >
+        <div className="relative h-[156px] w-full max-w-[640px]">
+          <svg
+            viewBox="0 0 280 156"
+            fill="none"
+            className="absolute right-0 top-0 h-[156px] w-[280px] text-[var(--text-primary)] opacity-[0.08] dark:opacity-[0.06]"
+          >
+            {/* Quarter-arc curve in top-right corner */}
+            <path d="M280 108 A108 108 0 0 1 172 0" stroke="currentColor" strokeWidth="1" />
+            {/* Thin horizontal datum line with 5 subtle ruler tick marks */}
+            <path d="M44 46 H266" stroke="currentColor" strokeWidth="1" />
+            <path
+              d="M84 42.5 V49.5 M114 42.5 V49.5 M144 42.5 V49.5 M174 42.5 V49.5 M204 42.5 V49.5"
+              stroke="currentColor"
+              strokeWidth="1"
+            />
+            {/* Small crosshair intersection + circle node below-left of Settings */}
+            <path d="M210 66 V90 M198 78 H222" stroke="currentColor" strokeWidth="1" />
+            <circle cx="210" cy="78" r="4.5" stroke="currentColor" strokeWidth="1" />
+          </svg>
+        </div>
+      </div>
+
       <div className="relative z-10">
-        {/* Clean top header with Figma-style circular glass Settings button */}
+        {/* Clean top header with horizontal brand lockup on Study Home */}
         {showTopHeader && (
           <header
             className="mx-auto w-full max-w-[640px] px-4"
             style={{ paddingTop: 'max(14px, env(safe-area-inset-top))' }}
           >
             <div className="flex min-h-[52px] items-center justify-between pb-2">
-              {nav.tab === 'study' ? (
-                <h1 className="flex items-center text-[var(--text)]">
-                  <PolyviaWordmark className="h-[25px] w-auto translate-y-[1px]" />
-                </h1>
-              ) : (
-                <h1 className="text-[26px] font-semibold leading-none tracking-[-0.03em] text-[var(--text)]">
-                  {TAB_TITLES[nav.tab]}
-                </h1>
-              )}
+              <BrandHeading variant={nav.tab} />
 
               <button
                 type="button"

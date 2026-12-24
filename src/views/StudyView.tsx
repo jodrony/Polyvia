@@ -136,105 +136,98 @@ export function StudyView({ subView, onNavigate, onBack, onOpenSettings }: Study
     );
   }
 
-  // Only show resource categories that actually have items in resources.ts
-  const availableTopCategories = (['suggestions', 'videos'] as StudyCategoryKey[]).filter(
-    (key) =>
-      RESOURCES.some((r) => STUDY_CATEGORIES[key].categories.includes(r.category)),
-  );
-  const hasSyllabus = RESOURCES.some((r) =>
-    STUDY_CATEGORIES.syllabus.categories.includes(r.category),
-  );
-
   return (
     <div className="view-enter space-y-4">
-      {/* Compact editorial academic metadata line */}
-      <div className="-mt-1 flex items-center gap-2 px-0.5 pb-0.5">
-        <span
-          aria-hidden="true"
-          className="inline-block h-[5px] w-[5px] shrink-0 rounded-[1px]"
-          style={{ backgroundColor: 'var(--accent)' }}
-        />
-        <p className="text-[11px] font-medium uppercase leading-none tracking-[0.11em] tabular-nums text-[var(--text-secondary)]">
-          Mechanical Engineering · Sem 03
+      {/* Clean sans-serif scope subtitle + delicate technical title-block rule */}
+      <div className="-mt-2 px-0.5">
+        <p className="text-[13px] font-normal leading-snug text-[var(--text-secondary)]">
+          Mechanical · Semester 3 only
         </p>
+        <div aria-hidden="true" className="mt-3 flex items-center">
+          <span
+            className="h-[3px] w-[3px] shrink-0"
+            style={{ backgroundColor: 'rgba(130, 169, 237, 0.5)' }}
+          />
+          <span
+            className="h-px flex-1"
+            style={{ backgroundImage: 'var(--title-rule-bg)' }}
+          />
+        </div>
       </div>
 
-      {/* Resource shortcuts (empty categories stay hidden until populated in resources.ts) */}
-      {(availableTopCategories.length > 0 || hasSyllabus) && (
-        <div className="space-y-2.5">
-          {availableTopCategories.length > 0 && (
-            <div
-              className={`grid gap-2.5 ${
-                availableTopCategories.length > 1 ? 'grid-cols-2' : 'grid-cols-1'
-              }`}
-            >
-              {availableTopCategories.map((key) => {
-                const { title, Icon } = STUDY_CATEGORIES[key];
-                const isSuggestions = key === 'suggestions';
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => {
-                      hapticLight();
-                      onNavigate({ kind: 'category', key });
-                    }}
-                    className="ios-tile tactile-row flex min-h-[54px] items-center gap-2.5 px-3 py-2.5 text-left"
-                  >
-                    <span
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px]"
-                      style={{
-                        backgroundColor: isSuggestions
-                          ? 'var(--tint-mfg1-bg)'
-                          : 'var(--tint-thermal-bg)',
-                        color: isSuggestions
-                          ? 'var(--tint-mfg1-fg)'
-                          : 'var(--tint-thermal-fg)',
-                      }}
-                    >
-                      <Icon size={16} />
-                    </span>
-                    <span className="text-[13.5px] font-medium leading-tight tracking-[-0.01em] text-[var(--text)]">
-                      {isSuggestions ? 'Suggestions' : title}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {hasSyllabus && (
-            <button
-              type="button"
-              onClick={() => {
-                hapticLight();
-                onNavigate({ kind: 'category', key: 'syllabus' });
-              }}
-              className="ios-tile tactile-row flex min-h-[54px] w-full items-center gap-3 px-3.5 py-2.5 text-left"
-            >
-              <span
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px]"
-                style={{
-                  backgroundColor: 'var(--tint-drawing-bg)',
-                  color: 'var(--tint-drawing-fg)',
+      {/* Restored top shortcut grid: 2-column row + full-width Syllabus & Calendar tile */}
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
+          {(['suggestions', 'videos'] as StudyCategoryKey[]).map((key) => {
+            const { title, Icon } = STUDY_CATEGORIES[key];
+            const isSuggestions = key === 'suggestions';
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  hapticLight();
+                  onNavigate({ kind: 'category', key });
                 }}
+                className="ios-tile tactile-row flex min-h-[56px] items-center gap-2.5 px-3 py-2.5 text-left"
               >
-                <IconCalendar size={16} />
-              </span>
-              <span className="flex-1 text-[14.5px] font-medium tracking-[-0.01em] text-[var(--text)]">
-                Syllabus &amp; Calendar
-              </span>
-              <IconChevronRight size={17} className="shrink-0 text-[var(--text-tertiary)]" />
-            </button>
-          )}
+                <span
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px]"
+                  style={{
+                    backgroundColor: isSuggestions
+                      ? 'var(--tint-mfg1-bg)'
+                      : 'var(--tint-thermal-bg)',
+                    color: isSuggestions
+                      ? 'var(--tint-mfg1-fg)'
+                      : 'var(--tint-thermal-fg)',
+                  }}
+                >
+                  <Icon size={16} />
+                </span>
+                <span className="text-[13.5px] font-medium leading-tight tracking-[-0.01em] text-[var(--text)]">
+                  {title}
+                </span>
+              </button>
+            );
+          })}
         </div>
-      )}
+
+        <button
+          type="button"
+          onClick={() => {
+            hapticLight();
+            onNavigate({ kind: 'category', key: 'syllabus' });
+          }}
+          className="ios-tile tactile-row flex min-h-[56px] w-full items-center gap-3 px-3.5 py-2.5 text-left"
+        >
+          <span
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px]"
+            style={{
+              backgroundColor: 'var(--tint-drawing-bg)',
+              color: 'var(--tint-drawing-fg)',
+            }}
+          >
+            <IconCalendar size={16} />
+          </span>
+          <span className="flex-1 text-[14.5px] font-medium tracking-[-0.01em] text-[var(--text)]">
+            Syllabus &amp; Calendar
+          </span>
+          <IconChevronRight size={17} className="shrink-0 text-[var(--text-tertiary)]" />
+        </button>
+      </div>
 
       {/* Muted tinted icon-led Subjects group */}
-      <section>
-        <h2 className="mb-2 px-1 text-[13px] font-normal text-[var(--text-secondary)]">
-          Subjects
-        </h2>
+      <section className="pt-0.5">
+        <div className="mb-2 flex items-center px-1">
+          <h2 className="shrink-0 text-[13px] font-normal text-[var(--text-secondary)]">
+            Subjects
+          </h2>
+          <span
+            aria-hidden="true"
+            className="ml-3 h-px flex-1"
+            style={{ backgroundColor: 'var(--section-rule)' }}
+          />
+        </div>
 
         <div className="ios-group">
           {SUBJECTS.map((subject, idx) => (
@@ -245,7 +238,7 @@ export function StudyView({ subView, onNavigate, onBack, onOpenSettings }: Study
                 hapticLight();
                 onNavigate({ kind: 'subject', subjectId: subject.id });
               }}
-              className={`tactile-row flex min-h-[58px] w-full items-center gap-3.5 px-3.5 py-2.5 text-left ${
+              className={`tactile-row flex min-h-[60px] w-full items-center gap-3.5 px-3.5 py-3 text-left ${
                 idx === 0 ? '' : 'ios-row-sep-icon'
               }`}
             >
@@ -275,7 +268,7 @@ export function StudyView({ subView, onNavigate, onBack, onOpenSettings }: Study
       </section>
 
       {/* Quiet centered creator footer */}
-      <div className="flex justify-center pt-1">
+      <div className="flex justify-center pt-2">
         <button
           type="button"
           onClick={onOpenSettings}

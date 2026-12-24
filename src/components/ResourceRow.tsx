@@ -1,10 +1,11 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { formatBytes, type ResourceItem } from '../data/resources';
 import { SUBJECT_BY_ID } from '../data/subjects';
+import { getDownloadFilename } from '../utils/filename';
 import { hapticConfirm, hapticLight } from '../utils/haptics';
 import { recordRecentPdf } from '../utils/recentPdfs';
 import { invokePreparedFileShare, isExternalResource, shareResource } from '../utils/share';
-import { IconCheck, IconDownload, IconShare, IconSpinner } from './Icons';
+import { IconCheck, IconDownload, IconExternal, IconShare, IconSpinner } from './Icons';
 
 type ShareUiState = 'idle' | 'preparing' | 'ready' | 'copied' | 'error';
 
@@ -53,7 +54,7 @@ export function ResourceRow({
   leadingIcon,
   onOpened,
 }: ResourceRowProps) {
-  const fileName = item.url.split('/').pop() ?? `${item.id}.pdf`;
+  const fileName = getDownloadFilename(item);
   const badge = hideBadge
     ? null
     : item.bundleKind === 'master'
@@ -145,7 +146,6 @@ export function ResourceRow({
     }
 
     // Fresh share request: single light pulse inside gesture only when native share is available
-    // (if falling straight through to clipboard copy, confirm pulse fires on copy instead)
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       hapticLight();
     }
@@ -193,48 +193,48 @@ export function ResourceRow({
 
   return (
     <div
-      className={`flex min-h-[58px] items-center justify-between ${
+      className={`flex flex-col min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between ${
         hideBorderTop ? '' : 'ios-row-sep'
       }`}
       style={highlighted ? { backgroundColor: 'var(--surface-row-highlight)' } : undefined}
     >
-      {/* Tap anywhere on the row to open PDF natively (isolated press state) */}
+      {/* Tap anywhere on the title/metadata area to open PDF natively */}
       <a
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleOpen}
         aria-label={`Open ${displayTitle}`}
-        className="tactile-row flex min-h-[58px] min-w-0 flex-1 items-center gap-2.5 py-2.5 pl-4 pr-1"
+        className="tactile-row flex min-h-[54px] min-w-0 flex-1 items-center gap-2.5 px-3.5 pt-3 pb-2 min-[380px]:min-h-[60px] min-[380px]:py-3 min-[380px]:pr-2"
       >
         {leadingIcon && (
           <span
             className="inline-flex shrink-0"
-            style={{ color: highlighted ? 'var(--accent)' : 'var(--text-secondary)' }}
+            style={{ color: highlighted ? 'var(--brand-primary)' : 'var(--text-subtext)' }}
           >
             {leadingIcon}
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="truncate text-[15.5px] font-medium tracking-[-0.01em] tabular-nums text-[var(--text)]">
+          <div className="flex items-start gap-2">
+            <span className="line-clamp-2 text-[15px] font-medium leading-snug tracking-[-0.01em] tabular-nums text-[var(--text-primary)]">
               {displayTitle}
             </span>
             {badge && (
-              <span className="shrink-0 rounded-full bg-[var(--surface-elevated)] px-2 py-[2px] text-[11px] font-medium text-[var(--text-secondary)]">
+              <span className="mt-0.5 shrink-0 rounded-full bg-[var(--surface-elevated)] px-2 py-[2px] text-[10.5px] font-medium text-[var(--text-subtext)]">
                 {badge}
               </span>
             )}
           </div>
           <div
-            className="mt-0.5 truncate text-[13px] font-normal tabular-nums"
+            className="mt-0.5 truncate text-[12.5px] font-normal tabular-nums"
             style={{
               color:
                 shareState === 'error'
                   ? 'var(--tint-thermal-fg)'
                   : shareState === 'copied' || shareState === 'ready'
-                    ? 'var(--accent)'
-                    : 'var(--text-secondary)',
+                    ? 'var(--brand-primary)'
+                    : 'var(--text-subtext)',
             }}
           >
             {statusMessage ?? displaySubtitle}
@@ -242,25 +242,42 @@ export function ResourceRow({
         </div>
       </a>
 
-      {/* Action buttons: Share (44x44 or compact Share PDF pill when activation expired) + Download (44x44) */}
-      <div className="flex shrink-0 items-center pr-1">
+      {/* Consistent compact action cluster across all screens */}
+      <div className="flex shrink-0 items-center justify-end gap-1 px-3.5 pb-2.5 min-[380px]:py-2 min-[380px]:pl-0 min-[380px]:pr-2.5">
+        {shareState !== 'ready' && (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpen();
+            }}
+            aria-label={`Open ${displayTitle}`}
+            className="tactile inline-flex h-[32px] items-center gap-1 rounded-full px-2.5 text-[12px] font-medium transition-colors"
+            style={{
+              backgroundColor: 'var(--brand-primary-dark)',
+              color: '#f4f4f5',
+            }}
+          >
+            <IconExternal size={11.5} />
+            <span>Open</span>
+          </a>
+        )}
+
         {shareState === 'ready' ? (
           <button
             type="button"
             onClick={handleShareClick}
             aria-label={`Share PDF ${displayTitle}`}
-            className="tactile inline-flex min-h-[44px] items-center justify-center px-1"
+            className="tactile inline-flex h-[36px] items-center gap-1.5 rounded-full px-3 text-[12px] font-medium"
+            style={{
+              backgroundColor: 'var(--accent-soft)',
+              color: 'var(--brand-primary)',
+            }}
           >
-            <span
-              className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-medium"
-              style={{
-                backgroundColor: 'var(--accent-soft)',
-                color: 'var(--accent)',
-              }}
-            >
-              <IconShare size={13} />
-              <span>Share PDF</span>
-            </span>
+            <IconShare size={13} />
+            <span>Share PDF</span>
           </button>
         ) : (
           <button
@@ -270,14 +287,14 @@ export function ResourceRow({
             aria-label={`Share ${displayTitle}`}
             aria-busy={shareState === 'preparing'}
             title={isExternal ? 'Share link' : 'Share PDF'}
-            className="tactile-icon inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--surface-squircle)] hover:text-[var(--text)] disabled:opacity-60"
+            className="tactile-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface-squircle)] text-[var(--text-subtext)] hover:text-[var(--text-primary)] disabled:opacity-60"
           >
             {shareState === 'preparing' ? (
-              <IconSpinner size={16} />
+              <IconSpinner size={15} />
             ) : shareState === 'copied' ? (
-              <IconCheck size={16} className="text-[var(--accent)]" />
+              <IconCheck size={15} className="text-[var(--brand-primary)]" />
             ) : (
-              <IconShare size={16} />
+              <IconShare size={15} />
             )}
           </button>
         )}
@@ -290,10 +307,10 @@ export function ResourceRow({
             hapticConfirm();
           }}
           aria-label={`Download ${displayTitle}`}
-          title="Download PDF"
-          className="tactile-icon inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--surface-squircle)] hover:text-[var(--text)]"
+          title={`Download ${fileName}`}
+          className="tactile-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface-squircle)] text-[var(--text-subtext)] hover:text-[var(--text-primary)]"
         >
-          <IconDownload size={17} />
+          <IconDownload size={15} />
         </a>
       </div>
     </div>

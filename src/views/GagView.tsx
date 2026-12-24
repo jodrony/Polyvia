@@ -16,7 +16,7 @@ interface GagViewProps {
 function getGagSubtitle(item: ResourceItem): string {
   const size = formatBytes(item.sizeBytes);
   if (item.category === 'routine') return `PDF · ${size}`;
-  if (item.id === 'gag-template-cover') return `Cover page template · ${size}`;
+  if (item.id === 'gag-template-cover') return `Template · ${size}`;
   return size;
 }
 

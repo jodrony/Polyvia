@@ -40,6 +40,7 @@ export function BottomDock({ activeTab, onChangeTab, onOpenSearch }: BottomDockP
             className="dock-indicator pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-full"
             style={{
               backgroundColor: 'var(--dock-pill-active)',
+              boxShadow: 'inset 0 0 0 1px var(--dock-pill-ring)',
               transform: `translateX(${activeIndex * 100}%)`,
             }}
           />
@@ -57,10 +58,10 @@ export function BottomDock({ activeTab, onChangeTab, onOpenSearch }: BottomDockP
                   onChangeTab(id);
                 }}
                 className={`tactile relative z-10 flex h-full flex-1 flex-col items-center justify-center gap-[3px] rounded-full transition-colors ${
-                  isActive ? 'text-[var(--text)]' : 'text-[var(--text-secondary)]'
+                  isActive ? 'text-[var(--text-primary)]' : 'text-[var(--text-subtext)]'
                 }`}
               >
-                <Icon size={20} className={isActive ? 'text-[var(--accent)]' : ''} />
+                <Icon size={20} className={isActive ? 'text-[var(--brand-primary)]' : ''} />
                 <span className="text-[11px] font-medium leading-none tracking-[-0.01em]">
                   {label}
                 </span>

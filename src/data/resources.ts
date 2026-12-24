@@ -1,4 +1,4 @@
-import type { SubjectId } from './subjects';
+﻿import type { SubjectId } from './subjects';
 
 export type ResourceScope = 'board' | 'gag';
 
@@ -41,7 +41,7 @@ export function formatBytes(bytes: number): string {
 
 export const RESOURCES: ResourceItem[] = [
   // =========================================================================
-  // BOARD · PYQ · MASTER BUNDLE
+  // BOARD Â· PYQ Â· MASTER BUNDLE
   // =========================================================================
   {
     id: 'pyq-master-2018-2026',
@@ -52,20 +52,20 @@ export const RESOURCES: ResourceItem[] = [
     subject: null,
     category: 'pyq',
     year: 2026,
-    session: '2018–2026',
+    session: '2018â€“2026',
     isBundle: true,
     bundleKind: 'master',
-    sizeBytes: 13991542,
+    sizeBytes: 14012922,
     url: '/files/board/pyq/sem3_pyq_master_2018_2026.pdf',
     keywords: ['master', 'all', 'bundle', 'combined', 'pack', 'sem 3', 'complete', 'pyq'],
   },
 
   // =========================================================================
-  // BOARD · PYQ · DRAWING (MEPC201)
+  // BOARD Â· PYQ Â· DRAWING (MEPC201)
   // =========================================================================
   {
     id: 'pyq-drawing-all',
-    title: 'Drawing · All Years',
+    title: 'Drawing Â· All Years',
     scope: 'board',
     stream: 'DME',
     semester: 3,
@@ -80,20 +80,20 @@ export const RESOURCES: ResourceItem[] = [
   },
 
   // =========================================================================
-  // BOARD · PYQ · MATERIALS (MEPC203)
+  // BOARD Â· PYQ Â· MATERIALS (MEPC203)
   // =========================================================================
   {
     id: 'pyq-materials-all',
-    title: 'Materials · All Years',
+    title: 'Materials Â· All Years',
     scope: 'board',
     stream: 'DME',
     semester: 3,
     subject: 'materials',
     category: 'pyq',
-    session: '2018–2026',
+    session: '2018â€“2026',
     isBundle: true,
     bundleKind: 'subject-all',
-    sizeBytes: 610574,
+    sizeBytes: 615363,
     url: '/files/board/pyq/materials_pyq_all.pdf',
     keywords: ['all years', 'bundle', 'combined', 'pyq'],
   },
@@ -107,7 +107,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2026,
     session: '2026',
-    sizeBytes: 66775,
+    sizeBytes: 67930,
     url: '/files/board/pyq/materials_2026.pdf',
   },
   {
@@ -120,7 +120,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2024,
     session: '2024 Dec',
-    sizeBytes: 88618,
+    sizeBytes: 89798,
     url: '/files/board/pyq/materials_2024_dec.pdf',
   },
   {
@@ -133,7 +133,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2024,
     session: '2024 Jan',
-    sizeBytes: 75522,
+    sizeBytes: 76695,
     url: '/files/board/pyq/materials_2024_jan.pdf',
   },
   {
@@ -146,7 +146,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2023,
     session: '2023',
-    sizeBytes: 96999,
+    sizeBytes: 98175,
     url: '/files/board/pyq/materials_2023.pdf',
   },
   {
@@ -159,7 +159,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2022,
     session: '2022',
-    sizeBytes: 122925,
+    sizeBytes: 124722,
     url: '/files/board/pyq/materials_2022.pdf',
   },
   {
@@ -172,7 +172,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2019,
     session: '2019',
-    sizeBytes: 68760,
+    sizeBytes: 69934,
     url: '/files/board/pyq/materials_2019.pdf',
   },
   {
@@ -185,25 +185,25 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2018,
     session: '2018',
-    sizeBytes: 92551,
+    sizeBytes: 93731,
     url: '/files/board/pyq/materials_2018.pdf',
   },
 
   // =========================================================================
-  // BOARD · PYQ · SOM (MEPC205)
+  // BOARD Â· PYQ Â· SOM (MEPC205)
   // =========================================================================
   {
     id: 'pyq-som-all',
-    title: 'SOM · All Years',
+    title: 'SOM Â· All Years',
     scope: 'board',
     stream: 'DME',
     semester: 3,
     subject: 'som',
     category: 'pyq',
-    session: '2018–2026',
+    session: '2018â€“2026',
     isBundle: true,
     bundleKind: 'subject-all',
-    sizeBytes: 741566,
+    sizeBytes: 746399,
     url: '/files/board/pyq/som_pyq_all.pdf',
     keywords: ['all years', 'bundle', 'combined', 'pyq'],
   },
@@ -217,7 +217,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2026,
     session: '2026',
-    sizeBytes: 119300,
+    sizeBytes: 121068,
     url: '/files/board/pyq/som_2026.pdf',
   },
   {
@@ -230,7 +230,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2024,
     session: '2024 Dec',
-    sizeBytes: 147194,
+    sizeBytes: 149609,
     url: '/files/board/pyq/som_2024_dec.pdf',
   },
   {
@@ -243,7 +243,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2024,
     session: '2024 Jan',
-    sizeBytes: 80645,
+    sizeBytes: 81821,
     url: '/files/board/pyq/som_2024_jan.pdf',
   },
   {
@@ -256,7 +256,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2023,
     session: '2023',
-    sizeBytes: 144625,
+    sizeBytes: 146415,
     url: '/files/board/pyq/som_2023.pdf',
   },
   {
@@ -269,7 +269,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2022,
     session: '2022',
-    sizeBytes: 129507,
+    sizeBytes: 131292,
     url: '/files/board/pyq/som_2022.pdf',
   },
   {
@@ -300,17 +300,17 @@ export const RESOURCES: ResourceItem[] = [
   },
 
   // =========================================================================
-  // BOARD · PYQ · MANUFACTURING PROCESS I (MEPC207)
+  // BOARD Â· PYQ Â· MANUFACTURING PROCESS I (MEPC207)
   // =========================================================================
   {
     id: 'pyq-mfg1-all',
-    title: 'Mfg-I · All Years',
+    title: 'Mfg-I Â· All Years',
     scope: 'board',
     stream: 'DME',
     semester: 3,
     subject: 'mfg1',
     category: 'pyq',
-    session: '2017–2026',
+    session: '2017â€“2026',
     isBundle: true,
     bundleKind: 'subject-all',
     sizeBytes: 6843725,
@@ -436,20 +436,20 @@ export const RESOURCES: ResourceItem[] = [
   },
 
   // =========================================================================
-  // BOARD · PYQ · THERMAL ENGINEERING I (MEPC209)
+  // BOARD Â· PYQ Â· THERMAL ENGINEERING I (MEPC209)
   // =========================================================================
   {
     id: 'pyq-thermal-all',
-    title: 'Thermal · All Years',
+    title: 'Thermal Â· All Years',
     scope: 'board',
     stream: 'DME',
     semester: 3,
     subject: 'thermal',
     category: 'pyq',
-    session: '2018–2026',
+    session: '2018â€“2026',
     isBundle: true,
     bundleKind: 'subject-all',
-    sizeBytes: 1792756,
+    sizeBytes: 1798272,
     url: '/files/board/pyq/thermal_pyq_all.pdf',
     keywords: ['all years', 'bundle', 'combined', 'pyq'],
   },
@@ -463,7 +463,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2026,
     session: '2026',
-    sizeBytes: 113589,
+    sizeBytes: 115353,
     url: '/files/board/pyq/thermal_2026.pdf',
   },
   {
@@ -476,7 +476,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2024,
     session: '2024 Dec',
-    sizeBytes: 101646,
+    sizeBytes: 103446,
     url: '/files/board/pyq/thermal_2024_dec.pdf',
   },
   {
@@ -489,7 +489,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2024,
     session: '2024 Jan',
-    sizeBytes: 115857,
+    sizeBytes: 117648,
     url: '/files/board/pyq/thermal_2024_jan.pdf',
   },
   {
@@ -502,7 +502,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2023,
     session: '2023',
-    sizeBytes: 141687,
+    sizeBytes: 143478,
     url: '/files/board/pyq/thermal_2023.pdf',
   },
   {
@@ -515,7 +515,7 @@ export const RESOURCES: ResourceItem[] = [
     category: 'pyq',
     year: 2022,
     session: '2022',
-    sizeBytes: 139040,
+    sizeBytes: 140834,
     url: '/files/board/pyq/thermal_2022.pdf',
   },
   {
@@ -559,7 +559,7 @@ export const RESOURCES: ResourceItem[] = [
   },
 
   // =========================================================================
-  // BOARD · SYLLABUS & ACADEMIC CALENDAR
+  // BOARD Â· SYLLABUS & ACADEMIC CALENDAR
   // =========================================================================
   {
     id: 'board-syllabus-sem3',
@@ -570,7 +570,7 @@ export const RESOURCES: ResourceItem[] = [
     subject: null,
     category: 'syllabus',
     session: 'WBSCTE',
-    sizeBytes: 597672,
+    sizeBytes: 599262,
     url: '/files/board/syllabus/DME_3rd_Semester_Syllabus.pdf',
     keywords: ['syllabus', 'curriculum', 'wbscte', 'dme', 'sem 3', 'credits'],
   },
@@ -583,14 +583,14 @@ export const RESOURCES: ResourceItem[] = [
     subject: null,
     category: 'calendar',
     year: 2026,
-    session: '2026–2027',
+    session: '2026â€“2027',
     sizeBytes: 4022051,
     url: '/files/board/syllabus/academic_calendar_2026_2027.pdf',
     keywords: ['calendar', 'academic', 'dates', 'exam', 'holiday', '2026', '2027'],
   },
 
   // =========================================================================
-  // GAG · ROUTINE & TEMPLATES (Gayeshpur Government Polytechnic)
+  // GAG Â· ROUTINE & TEMPLATES (Gayeshpur Government Polytechnic)
   // =========================================================================
   {
     id: 'gag-routine-official',
@@ -601,7 +601,7 @@ export const RESOURCES: ResourceItem[] = [
     subject: null,
     category: 'routine',
     year: 2026,
-    session: '2026–2027',
+    session: '2026â€“2027',
     sizeBytes: 559600,
     url: '/files/gag/routine/college_routine_sem3.pdf',
     keywords: ['routine', 'timetable', 'official', 'gag', 'gayeshpur', 'class', '2026', '2027'],
@@ -615,7 +615,7 @@ export const RESOURCES: ResourceItem[] = [
     subject: null,
     category: 'routine',
     year: 2026,
-    session: '2026–2027',
+    session: '2026â€“2027',
     sizeBytes: 376089,
     url: '/files/gag/routine/simplified_routine_sem3.pdf',
     keywords: ['routine', 'timetable', 'simplified', 'clean', 'gag', 'gayeshpur', '2026', '2027'],

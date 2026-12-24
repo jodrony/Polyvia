@@ -99,21 +99,21 @@ export function PyqsView({
       {selectedSubjectObj ? (
         /* Single subject selected -> immediately expanded */
         <section className="view-enter space-y-2.5">
-          <div className="flex items-center gap-3 px-1">
+          <div className="flex items-center gap-3.5 px-1 pt-0.5 pb-1">
             <span
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px]"
               style={{
                 backgroundColor: selectedSubjectObj.tintBgVar,
                 color: selectedSubjectObj.tintFgVar,
               }}
             >
-              <SubjectIcon id={selectedSubjectObj.id} size={17} />
+              <SubjectIcon id={selectedSubjectObj.id} size={20} />
             </span>
             <div className="min-w-0">
-              <h2 className="line-clamp-2 text-[16px] font-semibold leading-snug tracking-[-0.01em] text-[var(--text)]">
+              <h2 className="line-clamp-2 text-[18px] font-semibold leading-snug tracking-[-0.02em] text-[var(--text-primary)]">
                 {selectedSubjectObj.name}
               </h2>
-              <div className="text-[12.5px] text-[var(--text-secondary)]">
+              <div className="mt-0.5 text-[13px] font-normal text-[var(--text-subtext)]">
                 {selectedSubjectObj.code}
               </div>
             </div>

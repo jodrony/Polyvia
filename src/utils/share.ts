@@ -1,4 +1,5 @@
 import type { ResourceItem } from '../data/resources';
+import { getDownloadFilename } from './filename';
 
 export type ShareResult =
   | { status: 'shared-file' }
@@ -46,6 +47,9 @@ export function resolveShareUrl(url: string): string {
 }
 
 export function getShareFilename(item: ResourceItem): string {
+  if (/\.pdf(?:$|\?)/i.test(item.url) || item.category !== 'video') {
+    return getDownloadFilename(item);
+  }
   try {
     const pathname = new URL(item.url, window.location.origin).pathname;
     const raw = pathname.split('/').filter(Boolean).pop();
@@ -53,11 +57,7 @@ export function getShareFilename(item: ResourceItem): string {
   } catch {
     // fallback below
   }
-  const safeBase = item.title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_|_$/g, '');
-  return `${safeBase || item.id}.pdf`;
+  return getDownloadFilename(item);
 }
 
 function getMimeType(filename: string, responseType: string | null): string {
